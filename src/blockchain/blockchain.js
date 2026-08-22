@@ -44,6 +44,10 @@ export class Blockchain {
       .digest("hex");
   }
 
+  addTransaction(transaction) {
+    this.pendingTransactions.push(transaction);
+  }
+
   proofOfWork(index, previousHash, transactions) {
     let nonce = 0;
 
