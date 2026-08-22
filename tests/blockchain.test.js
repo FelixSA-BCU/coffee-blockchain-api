@@ -108,3 +108,37 @@ describe("Block mining", () => {
     expect(blockchain.pendingTransactions).toEqual([]);
   });
 });
+
+describe("Chain validation", () => {
+  it("should return true for a valid blockchain", () => {
+    const blockchain = new Blockchain();
+
+    blockchain.addTransaction({
+      sender: "Coffee Farm",
+      recipient: "Roastery",
+      batchId: "BATCH-001",
+      weightKg: 100
+    });
+
+    blockchain.mineBlock();
+
+    expect(blockchain.isChainValid()).toBe(true);
+  });
+
+  it("should return false if a block has been tampered with", () => {
+    const blockchain = new Blockchain();
+
+    blockchain.addTransaction({
+      sender: "Coffee Farm",
+      recipient: "Roastery",
+      batchId: "BATCH-001",
+      weightKg: 100
+    });
+
+    blockchain.mineBlock();
+
+    blockchain.chain[1].transactions[0].weightKg = 9999;
+
+    expect(blockchain.isChainValid()).toBe(false);
+  });
+});
