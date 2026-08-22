@@ -66,3 +66,21 @@ describe("Blockchain initialization", () => {
     expect(genesisBlock.hash).toBeDefined();
   });
 });
+
+describe("Transactions", () => {
+  it("should add a transaction to pending transactions", () => {
+    const blockchain = new Blockchain();
+
+    const transaction = {
+      sender: "Coffee Farm",
+      recipient: "Roastery",
+      batchId: "BATCH-001",
+      weightKg: 100
+    };
+
+    blockchain.addTransaction(transaction);
+
+    expect(blockchain.pendingTransactions).toHaveLength(1);
+    expect(blockchain.pendingTransactions[0]).toEqual(transaction);
+  });
+});
