@@ -48,6 +48,33 @@ export class Blockchain {
     this.pendingTransactions.push(transaction);
   }
 
+  mineBlock() {
+    const index = this.chain.length;
+    const timestamp = Date.now();
+    const transactions = [...this.pendingTransactions];
+    const previousHash = this.chain[this.chain.length - 1].hash;
+
+    const { nonce, hash } = this.proofOfWork(
+       index,
+       previousHash,
+       transactions
+    );
+
+    const newBlock = {
+      index,
+      timestamp,
+      transactions,
+      previousHash,
+      nonce,
+      hash
+    };
+
+    this.chain.push(newBlock);
+    this.pendingTransactions = [];
+
+    return newBlock;
+  }
+
   proofOfWork(index, previousHash, transactions) {
     let nonce = 0;
 
