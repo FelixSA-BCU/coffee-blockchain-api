@@ -12,4 +12,21 @@ describe("Blockchain API", () => {
     expect(response.body).toHaveProperty("pendingTransactions");
     expect(response.body.chain).toHaveLength(1);
   });
+
+  it("POST /transactions should add a new transaction", async () => {
+    const transaction = {
+      sender: "Coffee Farm",
+      recipient: "Roastery",
+      batchId: "BATCH-002",
+      weightKg: 75
+    };
+
+    const response = await request(app)
+      .post("/transactions")
+      .send(transaction)
+      .expect(201);
+
+    expect(response.body.message).toBe("Transaction added successfully");
+    expect(response.body.transaction).toEqual(transaction);
+  });
 });
