@@ -13,4 +13,15 @@ app.get("/blockchain", (req, res) => {
   });
 });
 
+app.post("/transactions", (req, res) => {
+  const transaction = req.body;
+
+  blockchain.addTransaction(transaction);
+
+  res.status(201).json({
+    message: "Transaction added successfully",
+    transaction
+  });
+});
+
 export default app;
