@@ -23,6 +23,7 @@ describe("Blockchain hashing", () => {
     expect(hash1).toHaveLength(64);
   });
 });
+
 describe("Proof of Work", () => {
   it("should find a hash that starts with the required number of zeros", () => {
     const blockchain = new Blockchain();
@@ -46,5 +47,22 @@ describe("Proof of Work", () => {
 
     expect(result.hash.startsWith("0".repeat(blockchain.difficulty))).toBe(true);
     expect(result.nonce).toBeGreaterThanOrEqual(0);
+  });
+});
+
+describe("Blockchain initialization", () => {
+  it("should create a blockchain with a genesis block and empty pending transactions", () => {
+    const blockchain = new Blockchain();
+
+    expect(blockchain.chain).toHaveLength(1);
+    expect(blockchain.pendingTransactions).toEqual([]);
+
+    const genesisBlock = blockchain.chain[0];
+
+    expect(genesisBlock.index).toBe(0);
+    expect(genesisBlock.transactions).toEqual([]);
+    expect(genesisBlock.previousHash).toBe("0");
+    expect(genesisBlock.nonce).toBe(0);
+    expect(genesisBlock.hash).toBeDefined();
   });
 });
