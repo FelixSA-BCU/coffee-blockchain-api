@@ -3,6 +3,32 @@ import crypto from "crypto";
 export class Blockchain {
   constructor() {
     this.difficulty = process.env.NODE_ENV === "test" ? 1 : 3;
+    this.chain = [this.createGenesisBlock()];
+    this.pendingTransactions = [];
+  }
+
+  createGenesisBlock() {
+    const index = 0;
+    const timestamp = Date.now();
+    const transactions = [];
+    const previousHash = "0";
+    const nonce = 0;
+
+    const hash = this.calculateHash(
+      index,
+      previousHash,
+      transactions,
+      nonce
+    );
+
+    return {
+      index,
+      timestamp,
+      transactions,
+      previousHash,
+      nonce,
+      hash
+    };
   }
 
   calculateHash(index, previousHash, transactions, nonce) {
@@ -20,6 +46,7 @@ export class Blockchain {
 
   proofOfWork(index, previousHash, transactions) {
     let nonce = 0;
+
     let hash = this.calculateHash(
       index,
       previousHash,
