@@ -84,3 +84,27 @@ describe("Transactions", () => {
     expect(blockchain.pendingTransactions[0]).toEqual(transaction);
   });
 });
+
+describe("Block mining", () => {
+  it("should mine pending transactions into a new block", () => {
+    const blockchain = new Blockchain();
+
+    const transaction = {
+      sender: "Coffee Farm",
+      recipient: "Roastery",
+      batchId: "BATCH-001",
+      weightKg: 100
+    };
+
+    blockchain.addTransaction(transaction);
+
+    const minedBlock = blockchain.mineBlock();
+
+    expect(blockchain.chain).toHaveLength(2);
+    expect(minedBlock.index).toBe(1);
+    expect(minedBlock.transactions).toEqual([transaction]);
+    expect(minedBlock.previousHash).toBe(blockchain.chain[0].hash);
+    expect(minedBlock.hash.startsWith("0".repeat(blockchain.difficulty))).toBe(true);
+    expect(blockchain.pendingTransactions).toEqual([]);
+  });
+});
