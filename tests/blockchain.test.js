@@ -141,4 +141,21 @@ describe("Chain validation", () => {
 
     expect(blockchain.isChainValid()).toBe(false);
   });
+
+  it("should return false if the previous hash link has been tampered with", () => {
+    const blockchain = new Blockchain();
+
+    blockchain.addTransaction({
+      sender: "Coffee Farm",
+      recipient: "Roastery",
+      batchId: "BATCH-004",
+      weightKg: 80
+    });
+
+    blockchain.mineBlock();
+
+    blockchain.chain[1].previousHash = "tampered-hash";
+
+    expect(blockchain.isChainValid()).toBe(false);
+  });
 });
