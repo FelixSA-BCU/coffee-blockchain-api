@@ -29,4 +29,21 @@ describe("Blockchain API", () => {
     expect(response.body.message).toBe("Transaction added successfully");
     expect(response.body.transaction).toEqual(transaction);
   });
+
+  it("POST /transactions should reject a transaction with missing fields", async () => {
+    const invalidTransaction = {
+      sender: "Coffee Farm",
+      recipient: "Roastery",
+      weightKg: 75
+    };
+
+    const response = await request(app)
+      .post("/transactions")
+      .send(invalidTransaction)
+      .expect(400);
+
+    expect(response.body.error).toBe(
+      "Missing required transaction fields"
+    );
+  });
 });
