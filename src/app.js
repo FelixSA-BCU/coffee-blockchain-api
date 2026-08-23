@@ -25,4 +25,13 @@ app.post("/transactions", validateTransaction, (req, res) => {
   });
 });
 
+app.post("/mine", (req, res) => {
+  const block = blockchain.mineBlock();
+
+  res.status(201).json({
+    message: "Block mined successfully",
+    block
+  });
+});
+
 export default app;
